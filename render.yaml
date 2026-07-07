@@ -1,0 +1,32 @@
+services:
+  - type: cron
+    name: elliott-wave-daily-scan
+    env: python
+    schedule: "0 12 * * 1-5"
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python elliott_wave_scanner.py"
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: FCM_SERVER_KEY
+        sync: false
+      - key: FCM_DEVICE_TOKEN
+        sync: false
+
+  - type: cron
+    name: portfolio-price-refresh
+    env: python
+    schedule: "*/30 13-20 * * 1-5"
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python portfolio_price_refresh.py"
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: FCM_SERVER_KEY
+        sync: false
+      - key: FCM_DEVICE_TOKEN
+        sync: false
